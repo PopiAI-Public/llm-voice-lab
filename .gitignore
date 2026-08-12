@@ -1,0 +1,32 @@
+# Datos: se commitea el dato que es parte del código (fixtures, esquemas, sets
+# de evaluación) y se ignora el que es producto del sistema o de tu vida
+# (exports reales, derivados, checkpoints, GGUF).
+data/*
+!data/fixtures/
+outputs/
+volumes/
+*.gguf
+*.safetensors
+
+# Configuración local
+.env
+
+# Entornos y caché
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+unsloth_compiled_cache/
+
+# Trabajo de los jobs de CI
+adapter/
+adapter_diag/
+gguf_out/
+system_del_run/
+llama-quant-src/
+eval.jsonl
+salida.jsonl
+lote.jsonl
+ampliacion.jsonl
+
+.DS_Store

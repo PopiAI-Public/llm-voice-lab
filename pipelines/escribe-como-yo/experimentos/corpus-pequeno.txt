@@ -1,0 +1,16 @@
+# Receta para corpus pequeño (del orden de 100 pares) con la loss concentrada
+# en el post.
+#
+# El problema que resuelve: con los defaults (batch efectivo 16, 2 épocas) un
+# corpus así da menos de diez pasos de optimizador. El warmup de 10 ni se
+# completa, y el gradiente lo domina el system prompt —idéntico en todos los
+# ejemplos— en vez del texto que quieres aprender: el adaptador acaba
+# continuando el prompt en lugar de responderlo.
+#
+# La palanca es bajar el batch efectivo (batch x acumulación) para multiplicar
+# los pasos, no subir el learning rate. Cuenta los pasos por época antes de
+# lanzar: pares_de_train / (batch * acumulacion).
+#
+# Pasarse de épocas no cuesta nada mientras load_best_model_at_end esté puesto:
+# se queda con la época de mejor val_loss. Quedarse corto sí cuesta.
+--solo-post --epocas 8 --batch 2 --acumulacion 4 --iteracion 2 --nota "corpus pequeño, batch efectivo 8"

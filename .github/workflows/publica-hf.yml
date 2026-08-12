@@ -1,0 +1,33 @@
+# Publica el adaptador de un run VALIDADO en un repo de Hugging Face (privado
+# si no existe), con la trazabilidad en su README —run de MLflow y versión del
+# dataset— y el tag hf_repo de vuelta en el run. Si el run tiene GGUF
+# registrado, lo sube también.
+#
+# Requisitos del runner: artifact store de MLflow montado y HF_TOKEN en el
+# entorno del runner. Es el único secreto que sale de la red local.
+name: publica-hf
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "run ID de MLflow del adaptador validado"
+        required: true
+      repo:
+        description: "repo de Hugging Face (usuario/nombre); se crea privado si no existe"
+        required: true
+
+concurrency:
+  group: runner-gpu
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: publicar en Hugging Face
+        env:
+          RUN: ${{ inputs.run }}
+          REPO: ${{ inputs.repo }}
+        run: ./ci/publica_hf.sh

@@ -1,0 +1,33 @@
+# Vuelca una tabla del lakehouse al bucket como JSONL, para leer el corpus
+# fuera de la máquina (preparar la cura en el portátil, por ejemplo). El dato
+# viaja servidor -> bucket por la red local: nada del corpus pasa por los logs
+# ni por los artifacts de la forja. El bucket tiene versionado, así que cada
+# export queda guardado aunque la clave se repita.
+#
+# Aquí solo se lee: el warehouse puede estar montado en solo lectura.
+name: exporta-tabla
+
+on:
+  workflow_dispatch:
+    inputs:
+      tabla:
+        description: "tabla del lakehouse"
+        required: true
+        default: "pares"
+        type: choice
+        options: [pares, posts]
+      snapshot:
+        description: "snapshot a leer (vacío = el actual)"
+        required: false
+        default: ""
+
+jobs:
+  exporta:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: exportar la tabla
+        env:
+          TABLA: ${{ inputs.tabla }}
+          SNAPSHOT: ${{ inputs.snapshot }}
+        run: ./ci/exporta_tabla.sh

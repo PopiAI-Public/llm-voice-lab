@@ -1,0 +1,8 @@
+Hola, ¿cómo va todo? Te escribo porque tenemos una vacante que encaja con tu perfil y quería saber si estás abierto a escuchar ofertas. Si te interesa, mándame tu CV y lo comentamos.
+Buenas, estoy montando un equipo pequeño y busco a alguien que nos ayude con la parte de infraestructura y despliegues. ¿Tendrías un rato esta semana para una llamada?
+Hola, vi tu publicación sobre modelos locales y me pareció muy interesante. Estoy empezando con esto y no sé por dónde tirar. ¿Algún consejo para el primer paso?
+Te escribo de parte de una consultora: buscamos perfiles para un proyecto de larga duración, presencial, con incorporación inmediata. ¿Te encaja?
+Perfecto, entonces esa integración quedaría fuera del alcance inicial y la vemos después. Si te parece, hacemos una llamada corta esta semana y cerramos el planteamiento.
+Necesito incorporar a alguien que dé velocidad a los ciclos de entrega: pruebas, ramas, despliegues. Vamos saturados y producimos más de lo que somos capaces de entregar.
+Hola, he visto que trabajas con agentes. Estoy evaluando si merece la pena para mi equipo o si es humo. ¿Qué me dirías desde tu experiencia?
+Muchas gracias por el material del otro día, nos vino genial. Una duda: ¿esto mismo se puede montar sin GPU o es imprescindible?

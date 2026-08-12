@@ -1,0 +1,5 @@
+# Tanda de referencia: un solo run con los defaults de la receta.
+# Cada línea no comentada = un run de 04_entrena.py con esos argumentos extra.
+# OJO: --sintetico solo si la tanda usa el fixture — el tag `dataset` de MLflow
+# sale de aquí, y un run real mal etiquetado no aparece al filtrar por real.
+--iteracion 1 --nota "baseline defaults desde CI"

@@ -1,0 +1,31 @@
+# Diagnóstico puntual del adaptador de un run por la vía vainilla
+# (transformers + PEFT, sin unsloth): normas del LoRA y una generación de
+# control. Herramienta de depuración para cuando la eval sale rara y no sabes
+# si el problema es el adaptador o el camino de inferencia.
+name: diagnostico
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "run ID de MLflow del adaptador a diagnosticar"
+        required: true
+      brief:
+        description: "brief con el que generar (vacío = el primero de briefs_eval.txt)"
+        required: false
+        default: ""
+
+concurrency:
+  group: runner-gpu
+  cancel-in-progress: false
+
+jobs:
+  diagnostico:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: diagnosticar
+        env:
+          RUN: ${{ inputs.run }}
+          BRIEF: ${{ inputs.brief }}
+        run: ./ci/diagnostico.sh

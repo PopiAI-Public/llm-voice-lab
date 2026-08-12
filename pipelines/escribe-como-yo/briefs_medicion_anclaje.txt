@@ -1,0 +1,8 @@
+Post sobre una charla que di la semana pasada. Ángulo: contar qué parte costó más de transmitir, que no fue la herramienta. Datos: 40 asistentes, 2 horas, taller práctico.
+Post sobre migrar el gestor de notas de una herramienta a otra. Ángulo: por qué me voy y qué se rompe por el camino. Datos: cinco años de notas, exportador propio, dos semanas de migración.
+Post sobre un cron nocturno que aplica los avisos del análisis estático con un modelo local. Ángulo: usar la máquina cuando duermo, no cuando trabajo. Datos: 120 avisos, 3 h de ejecución, revisión manual por la mañana.
+Post sobre probar un agente para ordenar documentación en vez de escribir código. Ángulo: el agente que ahora me interesa no programa, clasifica. Datos: 400 documentos, dos categorías mal etiquetadas.
+Post sobre self-hostearlo todo. Ángulo: el ahorro se lo come tu tiempo el domingo que algo peta. Dónde pongo la línea entre laboratorio y producción de cliente. Datos: 14 servicios, 1 servidor, 2 incidencias en seis meses.
+Post sobre una herramienta que acaba de sacar licencia gratuita para uso no comercial. Ángulo: ya puedes practicar sin dejarte un dineral en la nube. Datos: uso no comercial, entorno local.
+Post sobre postmortems, en formato pildorita. Ángulo: si nadie se lleva una tarea con fecha es paripé, y el incidente repetido ya no es un problema técnico.
+Post sobre trabajar menos horas y mejor. Ángulo: si escalar depende de que aguantes veinte horas al día, eso no escala, se rompe.

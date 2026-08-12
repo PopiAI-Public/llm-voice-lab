@@ -1,0 +1,12 @@
+# A/B de fuentes: el mismo snapshot montado con y sin un género de material.
+#
+# Cuando entra material nuevo (comentarios, mensajes, pasajes de artículo) la
+# pregunta no es "¿suma?" sino "¿arrastra el registro?". Un género corto y
+# reactivo puede comerse el registro largo si es mayoría, y la val_loss no lo
+# dice: entre corpus distintos no es comparable. Lo dice la eval a ciegas.
+#
+# Los brazos se montan con 03_monta_dataset.py --origenes antes de entrenar, no
+# aquí: este fichero solo fija la receta común a los dos. Lanza una tanda por
+# brazo con su dataset ya materializado, e iguala los PASOS, no las épocas —
+# la mitad de material con las mismas épocas es la mitad de entrenamiento.
+--solo-post --epocas 2 --batch 2 --acumulacion 4 --iteracion 3 --nota "A/B orígenes: corpus completo"

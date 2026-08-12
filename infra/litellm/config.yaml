@@ -1,0 +1,27 @@
+# Pasarela LiteLLM -> Ollama. `model_name` replica el nombre exacto que tiene
+# el modelo en Ollama para que los clientes no tengan que traducir nada.
+#
+# El pipeline la usa para dos cosas distintas:
+#   - 02_genera_briefs.py habla con el modelo generalista (MODELO_BRIEFS)
+#   - el chat consume el afinado una vez promocionado (MODELO_OLLAMA)
+model_list:
+  # El modelo que escribe los briefs inversos. Pequeño a propósito: es una
+  # tarea de reformulación, y uno grande solo añade minutos por post.
+  - model_name: qwen3.5:4b
+    litellm_params:
+      model: ollama_chat/qwen3.5:4b
+      api_base: http://ollama:11434
+      # El brief no necesita razonamiento, y con él activado los modelos que lo
+      # traen queman miles de tokens pensando y agotan el timeout.
+      think: false
+
+  # El afinado, una vez creado en Ollama (ci/exporta_gguf.sh con CREA_EN_OLLAMA=si).
+  # Hasta entonces, esta entrada devuelve 404: es lo esperado.
+  - model_name: mi-voz
+    litellm_params:
+      model: ollama_chat/mi-voz
+      api_base: http://ollama:11434
+
+litellm_settings:
+  # Descarta los parámetros que Ollama no soporta en vez de devolver error
+  drop_params: true

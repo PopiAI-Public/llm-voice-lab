@@ -1,0 +1,18 @@
+# Lo único que corre solo: lint, tests de las funciones puras, sintaxis de los
+# YAML de las dos forjas y rastro de secretos. Sin GPU y sin tocar datos, así
+# que va en un runner alojado.
+name: calidad
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: comprobaciones
+        run: ./ci/calidad.sh

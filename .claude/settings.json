@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(make:*)",
+      "Bash(ruff check:*)",
+      "Bash(uvx ruff check:*)",
+      "Bash(python3 -m pytest:*)",
+      "Bash(python3 ci/py/busca_secretos.py)",
+      "Bash(python3 ci/py/valida_yaml.py:*)",
+      "Bash(python3 data/fixtures/genera_shares.py)",
+      "Bash(python3 pipelines/escribe-como-yo/01_filtra_posts.py:*)",
+      "Bash(bash -n:*)",
+      "Bash(shellcheck:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git show:*)",
+      "Bash(docker compose -f infra/docker-compose.yml --env-file .env config:*)",
+      "Bash(docker compose -f infra/docker-compose.yml --env-file .env ps:*)",
+      "Bash(docker compose -f infra/docker-compose.yml --env-file .env logs:*)"
+    ],
+    "ask": [
+      "Bash(gh workflow run:*)",
+      "Bash(glab ci:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(docker compose:*)",
+      "Bash(uv pip install:*)",
+      "Bash(uv venv:*)",
+      "Bash(ruff check --fix:*)",
+      "Bash(uvx ruff check --fix:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./data/interim/**)",
+      "Read(./data/dataset/**)",
+      "Read(./data/raw/**)",
+      "Read(./outputs/**)",
+      "Edit(./data/interim/**)",
+      "Edit(./data/dataset/**)",
+      "Edit(./outputs/**)",
+      "Bash(docker compose down -v:*)",
+      "Bash(rm -rf volumes:*)",
+      "Bash(uv pip freeze:*)"
+    ]
+  }
+}

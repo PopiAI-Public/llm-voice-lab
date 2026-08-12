@@ -1,0 +1,30 @@
+# Suma pares a la tabla sin perder la cura: baja un JSONL del bucket e ingesta
+# con --anadir (los ids que ya estén se ignoran, así que relanzarlo es inocuo).
+# Para el primer volcado de un export completo va trata-export, que reemplaza;
+# esto es para sumar material — comentarios, mensajes, briefs alternativos de
+# posts que ya están.
+name: amplia-corpus
+
+on:
+  workflow_dispatch:
+    inputs:
+      jsonl:
+        description: "clave en el bucket del JSONL {fecha, post, brief}"
+        required: true
+      origen:
+        description: "origen que se registra en la tabla"
+        required: true
+        default: "linkedin-comentario"
+        type: choice
+        options: [linkedin, linkedin-comentario, linkedin-dm, linkedin-articulo, rechazo, ficha, sintetico]
+
+jobs:
+  amplia:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: ampliar el corpus
+        env:
+          JSONL: ${{ inputs.jsonl }}
+          ORIGEN: ${{ inputs.origen }}
+        run: ./ci/amplia_corpus.sh

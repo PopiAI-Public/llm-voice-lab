@@ -1,0 +1,11 @@
+# A/B del enmascaramiento: la misma receta con y sin --solo-post.
+#
+# Con --solo-post la loss se calcula solo sobre el post; el system y el brief
+# quedan enmascarados. La señal entera va a "escribir como yo" en vez de
+# repartirse entre eso y reproducir un prompt que en inferencia ya viene dado.
+#
+# Las dos losses NO son comparables entre sí (miden tokens distintos): este A/B
+# se decide leyendo las generaciones de 05_evalua.py, no la val_loss. En MLflow
+# el parámetro `solo_post` distingue los dos brazos.
+--epocas 4 --batch 2 --acumulacion 4 --iteracion 2 --nota "A/B enmascaramiento: loss sobre todo el ejemplo"
+--solo-post --epocas 4 --batch 2 --acumulacion 4 --iteracion 2 --nota "A/B enmascaramiento: loss solo sobre el post"

@@ -1,0 +1,37 @@
+# Cura de la tabla `pares` desde CI: una operación por ejecución, y cada
+# operación deja su snapshot — la revisión manual del dataset, versionada y sin
+# ssh. Requiere el warehouse en escritura.
+name: cura-pares
+
+on:
+  workflow_dispatch:
+    inputs:
+      quitar:
+        description: "ids a quitar, separados por comas"
+        required: false
+        default: ""
+      reescribe:
+        description: "id del par cuyo brief se reescribe"
+        required: false
+        default: ""
+      brief:
+        description: "el brief nuevo (con reescribe)"
+        required: false
+        default: ""
+      lote:
+        description: "clave en el bucket de un JSONL {id, brief} para reescribir en lote"
+        required: false
+        default: ""
+
+jobs:
+  cura:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: curar
+        env:
+          QUITAR: ${{ inputs.quitar }}
+          REESCRIBE: ${{ inputs.reescribe }}
+          BRIEF: ${{ inputs.brief }}
+          LOTE: ${{ inputs.lote }}
+        run: ./ci/cura_pares.sh

@@ -1,0 +1,56 @@
+# Último tramo de la promoción: GGUF + Modelfile del run promocionado, con el
+# system y el sampling del propio run, registrados como artefacto `gguf/` del
+# run — escritura directa al volumen del artifact store (son GBs; nada de HTTP).
+# Regla de artefactos: solo el run promocionado lleva GGUF.
+#
+# Después, publica-hf lo sube a Hugging Face, que es el hub de distribución:
+# quien consuma el modelo baja de ahí. Con ollama=si, además lo crea en el
+# Ollama de la máquina — atajo opcional para el propio servidor.
+name: exporta-gguf
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "run ID de MLflow del run promocionado"
+        required: true
+      nombre:
+        description: "nombre del modelo en Ollama (vacío = MODELO_OLLAMA del runner)"
+        required: false
+        default: ""
+      via:
+        description: "adaptador (ligero, LoRA en runtime) | fusion-gguf (fusiona sobre GGUF, misma calidad sin pico de RAM) | merge (PyTorch, ~18 GB de RAM)"
+        required: false
+        default: "adaptador"
+        type: choice
+        options: ["adaptador", "fusion-gguf", "merge"]
+      cuantizacion:
+        description: "q4_K_M (ligero) o q8_0 (casi sin pérdida, conserva mejor el adaptador)"
+        required: false
+        default: "q4_K_M"
+        type: choice
+        options: ["q4_K_M", "q8_0"]
+      ollama:
+        description: "además de registrar el GGUF, crearlo en el Ollama de la máquina"
+        required: false
+        default: "no"
+        type: choice
+        options: ["no", "si"]
+
+concurrency:
+  group: runner-gpu
+  cancel-in-progress: false
+
+jobs:
+  exporta:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: exportar el GGUF
+        env:
+          RUN: ${{ inputs.run }}
+          NOMBRE: ${{ inputs.nombre }}
+          VIA: ${{ inputs.via }}
+          CUANT: ${{ inputs.cuantizacion }}
+          CREA_EN_OLLAMA: ${{ inputs.ollama }}
+        run: ./ci/exporta_gguf.sh

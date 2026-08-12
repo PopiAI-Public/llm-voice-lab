@@ -1,0 +1,39 @@
+# Lanza una tanda de entrenamientos. El input es la VERSIÓN del dataset (un
+# snapshot de la tabla `pares`); el job materializa train/val él mismo desde el
+# lakehouse y entrena — sin rutas intermedias ni ficheros que viajen.
+#
+# Requisitos del runner (ver docs/ci.md):
+#   - GPU visible (NVIDIA container toolkit)
+#   - el warehouse montado EN LA MISMA RUTA que en el host: los metadatos de
+#     Iceberg guardan URIs absolutas. Aquí basta con solo lectura.
+#   - MLFLOW_TRACKING_URI y LAKEHOUSE_CATALOGO en el entorno del runner
+name: entrena-lote
+
+on:
+  workflow_dispatch:
+    inputs:
+      experimentos:
+        description: "fichero de experimentos del repo (un run por línea)"
+        required: true
+        default: "pipelines/escribe-como-yo/experimentos/baseline.txt"
+      snapshot:
+        description: "snapshot de la tabla pares (vacío = el actual)"
+        required: false
+        default: ""
+
+# El runner es uno y estos jobs mueven GBs: si dos coinciden, el kernel mata al
+# que esté descargando (exit 137). Se serializan en la misma cola.
+concurrency:
+  group: runner-gpu
+  cancel-in-progress: false
+
+jobs:
+  entrena:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: entrenar la tanda
+        env:
+          EXPERIMENTOS: ${{ inputs.experimentos }}
+          SNAPSHOT: ${{ inputs.snapshot }}
+        run: ./ci/entrena_lote.sh

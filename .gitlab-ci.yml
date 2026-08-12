@@ -1,0 +1,163 @@
+# Mismo repertorio que .github/workflows/, mismos scripts de ci/: los dos CI
+# ejecutan exactamente lo mismo y ninguna forja es la dueña de la lógica.
+#
+# Diferencia de forma: GitHub tiene un workflow con inputs por operación;
+# GitLab tiene un pipeline con variables. Las variables declaradas abajo con
+# `description` salen como formulario en "Build > Pipelines > Run pipeline", y
+# los jobs pesados son manuales — se lanza el que toque.
+#
+# Requisitos del runner (los mismos que en GitHub, ver docs/ci.md): etiqueta
+# `gpu` para los que entrenan o generan, `lakehouse` para los que tocan la
+# tabla, y las variables de entorno del laboratorio definidas en el runner (NO
+# en las variables de CI del proyecto: el corpus y las credenciales del
+# almacén no tienen por qué pasar por la forja).
+
+stages: [calidad, datos, entreno, evaluacion, publicacion]
+
+variables:
+  FECHA:
+    value: ""
+    description: "trata-export: fecha del export en la capa bruto (AAAA-MM-DD)"
+  QUITAR:
+    value: ""
+    description: "cura: ids a quitar, separados por comas"
+  REESCRIBE:
+    value: ""
+    description: "cura: id del par cuyo brief se reescribe"
+  BRIEF:
+    value: ""
+    description: "cura: el brief nuevo (con REESCRIBE). También el brief del diagnóstico"
+  LOTE:
+    value: ""
+    description: "cura: clave en el bucket de un JSONL {id, brief}"
+  JSONL:
+    value: ""
+    description: "amplia-corpus: clave en el bucket del JSONL {fecha, post, brief}"
+  ORIGEN:
+    value: "linkedin-comentario"
+    options: ["linkedin", "linkedin-comentario", "linkedin-dm", "linkedin-articulo", "rechazo", "ficha", "sintetico"]
+    description: "amplia-corpus: origen que se registra en la tabla"
+  TABLA:
+    value: "pares"
+    options: ["pares", "posts"]
+    description: "exporta-tabla: tabla del lakehouse"
+  SNAPSHOT:
+    value: ""
+    description: "snapshot de la tabla (vacío = el actual). Lo usan exporta-tabla y entrena-lote"
+  EXPERIMENTOS:
+    value: "pipelines/escribe-como-yo/experimentos/baseline.txt"
+    description: "entrena-lote: fichero de experimentos, un run por línea"
+  RUN:
+    value: ""
+    description: "run ID de MLflow (evalúa, diagnostica, exporta y publica)"
+  BRIEFS:
+    value: ""
+    description: "evalua: fichero de briefs del repo (vacío = briefs_eval.txt)"
+  NOMBRE:
+    value: ""
+    description: "exporta-gguf: nombre del modelo en Ollama (vacío = MODELO_OLLAMA del runner)"
+  VIA:
+    value: "adaptador"
+    options: ["adaptador", "fusion-gguf", "merge"]
+    description: "exporta-gguf: adaptador (ligero) | fusion-gguf (misma calidad sin pico de RAM) | merge (~18 GB de RAM)"
+  CUANT:
+    value: "q4_K_M"
+    options: ["q4_K_M", "q8_0"]
+    description: "exporta-gguf: cuantización del GGUF"
+  CREA_EN_OLLAMA:
+    value: "no"
+    options: ["no", "si"]
+    description: "exporta-gguf: además, crear el modelo en el Ollama de la máquina"
+  REPO:
+    value: ""
+    description: "publica-hf: repo de Hugging Face (usuario/nombre)"
+
+# Los jobs pesados comparten runner y mueven GBs: si dos coinciden, el kernel
+# mata al que esté descargando. Un solo recurso los serializa.
+.gpu: &gpu
+  tags: [gpu]
+  resource_group: runner-gpu
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+      allow_failure: false
+    - when: never
+
+.lakehouse: &lakehouse
+  tags: [lakehouse]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+      allow_failure: false
+    - when: never
+
+# --- calidad ----------------------------------------------------------------
+
+calidad:
+  stage: calidad
+  image: python:3.12-slim
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq curl git shellcheck
+  script:
+    - ./ci/calidad.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# --- datos ------------------------------------------------------------------
+
+trata-export:
+  <<: *lakehouse
+  stage: datos
+  script: ./ci/trata_export.sh
+
+cura-pares:
+  <<: *lakehouse
+  stage: datos
+  script: ./ci/cura_pares.sh
+
+amplia-corpus:
+  <<: *lakehouse
+  stage: datos
+  script: ./ci/amplia_corpus.sh
+
+exporta-tabla:
+  <<: *lakehouse
+  stage: datos
+  script: ./ci/exporta_tabla.sh
+
+# --- entrenamiento ----------------------------------------------------------
+
+entrena-lote:
+  <<: *gpu
+  stage: entreno
+  timeout: 6h
+  script: ./ci/entrena_lote.sh
+
+# --- evaluación -------------------------------------------------------------
+
+evalua:
+  <<: *gpu
+  stage: evaluacion
+  timeout: 3h
+  script: ./ci/evalua.sh
+
+diagnostico:
+  <<: *gpu
+  stage: evaluacion
+  timeout: 1h
+  script: ./ci/diagnostico.sh
+
+# --- publicación ------------------------------------------------------------
+
+exporta-gguf:
+  <<: *gpu
+  stage: publicacion
+  timeout: 4h
+  script: ./ci/exporta_gguf.sh
+
+publica-hf:
+  <<: *gpu
+  stage: publicacion
+  timeout: 2h
+  script: ./ci/publica_hf.sh

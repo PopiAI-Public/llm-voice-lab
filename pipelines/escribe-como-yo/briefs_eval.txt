@@ -1,0 +1,19 @@
+Post sobre los backups que nadie prueba. Ángulo: la restauración es el backup de verdad. Tono de experiencia propia.
+Post sobre cobrar por valor y no por horas. Ángulo: el miedo a poner precio. Cierre con pregunta.
+Post sobre montar un lakehouse en casa. Ángulo: aprender con datos propios vale más que otro curso.
+Post sobre la deuda técnica aceptada a sabiendas. Ángulo: la deuda documentada es una herramienta, la silenciosa es una bomba.
+Post sobre decir que no a un proyecto. Ángulo: el coste de oportunidad que nadie factura.
+Post sobre pipelines de datos que se rompen en silencio. Ángulo: si nadie grita, nadie mira. Con un ejemplo concreto.
+Post sobre el mantenimiento que nadie quiere pagar. Ángulo: lo aburrido es lo que sostiene el negocio.
+Post sobre fine-tuning en una GPU de consumo. Ángulo: los límites de hardware enseñan más que el hardware infinito.
+Post sobre documentación como parte del entregable. Ángulo: documentar es respeto por el siguiente.
+Post sobre clientes quemados de otra consultora. Ángulo: la confianza se reconstruye con entregas pequeñas.
+Post sobre agentes de IA en local. Ángulo: separar el hype de lo que ya funciona hoy.
+Post sobre migrar sin parar producción. Ángulo: la migración perfecta es la que nadie nota.
+Post sobre observabilidad en proyectos pequeños. Ángulo: tres métricas bien elegidas valen más que un dashboard infinito.
+Post sobre automatizar la parte aburrida. Ángulo: automatiza lo que repites, no lo que te gusta.
+Post sobre RAG con notas personales. Ángulo: tu segunda memoria solo sirve si le preguntas.
+Post sobre presupuestos cerrados en proyectos abiertos. Ángulo: el presupuesto cerrado es una apuesta, no un contrato.
+Pildorita de viernes sobre CI gestionado frente a self-hosted. Ángulo: que tu capacidad de entregar dependa del billing de un tercero también es una decisión de arquitectura.
+Pildorita: escribir buenos prompts no es un oficio. Ángulo: lo que se paga es diseñar el sistema de alrededor, no acertar con la frase.
+Post apoyando un artículo sobre agentes que impresionan en demo y no aguantan en producción. Ángulo: coincido y añado lo mío, sin evaluación en el bucle la demo no llega a ningún sitio.

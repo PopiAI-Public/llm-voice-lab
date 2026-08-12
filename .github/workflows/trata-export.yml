@@ -1,0 +1,27 @@
+# Trata un export desde CI: lo baja de la capa bruto (el bucket), filtra,
+# genera los briefs contra el modelo local y deja el corpus en la tabla `pares`
+# con su snapshot. El input es la FECHA de un export ya subido al bucket con
+# `00_prepara_export.py <zip>` desde el portátil.
+#
+# Requisitos del runner (ver docs/ci.md):
+#   - S3_* y LAKEHOUSE_* en el entorno del runner, NO como secrets de la forja
+#   - el warehouse montado EN ESCRITURA: la ingesta crea un snapshot. Es el
+#     único workflow, junto con cura y ampliación, que escribe en la tabla
+name: trata-export
+
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "fecha del export en la capa bruto (AAAA-MM-DD)"
+        required: true
+
+jobs:
+  trata:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: tratar el export
+        env:
+          FECHA: ${{ inputs.fecha }}
+        run: ./ci/trata_export.sh

@@ -1,0 +1,25 @@
+# No hay paquete que instalar: este repo son scripts que se ejecutan, no una
+# librería. Esto es solo la configuración de las herramientas.
+
+[tool.ruff]
+line-length = 110
+# py39 y no py312 aunque los venvs sean 3.12: la fase de dataset (00, 01x, 02 y
+# almacen_s3) va con la librería estándar y se ejecuta con el `python3` del
+# sistema, que en muchas máquinas —macOS incluido— sigue siendo un 3.9. Con
+# target-version alto, `ruff --fix` "moderniza" a sintaxis que allí no existe:
+# ya pasó con datetime.UTC, que es de 3.11 y reventaba el cliente S3.
+target-version = "py39"
+exclude = [".venv", ".venv-lakehouse", ".venv-calidad", ".venv-publica", "outputs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+    # Los scripts del pipeline importan las librerías pesadas dentro de main(),
+    # después de validar los argumentos: importar unsloth tarda casi un minuto
+    # y no hay razón para pagarlo antes de saber si los argumentos son válidos.
+    "E402",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+testpaths = ["tests"]

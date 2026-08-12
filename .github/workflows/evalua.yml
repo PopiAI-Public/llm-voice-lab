@@ -1,0 +1,37 @@
+# Eval a ciegas de un run: baja su adaptador del artifact store de MLflow,
+# genera cada brief con el modelo base y con base+adaptador, y deja el
+# eval.jsonl como artefacto del run y en el bucket, para leerlo desde el
+# portátil.
+#
+# El veredicto no lo da el CI: lo das tú leyendo las dos columnas. Si el
+# afinado no gana claramente en voz, el problema es el dataset.
+#
+# Requisitos del runner: los de entrena-lote, más S3_* para publicar el
+# resultado en el bucket.
+name: evalua
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "run ID de MLflow cuyo adaptador se evalúa"
+        required: true
+      briefs:
+        description: "fichero de briefs del repo (vacío = briefs_eval.txt, los de a mano)"
+        required: false
+        default: ""
+
+concurrency:
+  group: runner-gpu
+  cancel-in-progress: false
+
+jobs:
+  evalua:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: evaluar
+        env:
+          RUN: ${{ inputs.run }}
+          BRIEFS: ${{ inputs.briefs }}
+        run: ./ci/evalua.sh
